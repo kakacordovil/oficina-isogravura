@@ -259,6 +259,18 @@ footer a{color:var(--sun)}
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// Endereço da aplicação web do Google Apps Script (folha de inscrições). Vazio = não regista.
+const SHEET_URL='';
+let rid='';
+try{rid=localStorage.getItem('isogravura-id')||''}catch(e){}
+if(!rid){rid=Date.now().toString(36)+Math.random().toString(36).slice(2,7);try{localStorage.setItem('isogravura-id',rid)}catch(e){}}
+function record(estado){
+ if(!SHEET_URL)return;
+ const body={id:rid,nome:$('#nome').value.trim(),tel:$('#tel').value.trim(),desenho:val('desenho')==='sim'?'Sim':'Não',
+  tamanho:$('#tam').value.trim(),alimentar:$('#alim').value.trim(),valor:price,metodo:method==='mbway'?'MB WAY':'Transferência',
+  referencia:refName(),estado};
+ try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),keepalive:true}).catch(()=>{})}catch(e){}
+}
 const now=new Date(),limit=new Date(2026,11,23,23,59,59);
 const early=now<=limit,price=early?35:47;
 $$('.amt').forEach(e=>e.textContent=price+',00 €');
@@ -307,9 +319,10 @@ $('#f1').addEventListener('submit',e=>{
  $('#e-tel').textContent=!/^(\+?\d{9,15})$/.test(tel)?(ok=false,'Confirma o número de telemóvel.'):'';
  $('#e-ok').textContent=!$('#ok').checked?(ok=false,'Confirma para continuar.'):'';
  if(!ok)return;
- build();['#f2','#f3'].forEach(s=>$(s).classList.remove('locked'));
+ build();record('Dados preenchidos');['#f2','#f3'].forEach(s=>$(s).classList.remove('locked'));
  $('#f2').scrollIntoView({behavior:'smooth',block:'start'});
 });
+$('#wa').addEventListener('click',()=>record('Abriu o WhatsApp'));
 build();
 }
 </script>
