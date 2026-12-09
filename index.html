@@ -260,7 +260,7 @@ footer a{color:var(--sun)}
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // Endereço da aplicação web do Google Apps Script (folha de inscrições). Vazio = não regista.
-const SHEET_URL='';
+const SHEET_URL='https://script.google.com/macros/s/AKfycbwvKpLWPZWPMW5NxBXqRMM4vPPLd7YLKtEIaBffVoVJmznOcyEibuWDaq0M0EN4vl9m/exec';
 let rid='';
 try{rid=localStorage.getItem('isogravura-id')||''}catch(e){}
 if(!rid){rid=Date.now().toString(36)+Math.random().toString(36).slice(2,7);try{localStorage.setItem('isogravura-id',rid)}catch(e){}}
